@@ -1,0 +1,29 @@
+CCFBToolsUDF - FRITZ!Box control for AutoIt
+Copyright (c) 2026 Markus Debus, CITRO Computer
+https://github.com/citrocom/CCFBToolsUDF
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version (see LICENSE).
+
+Additional term according to section 7, paragraph 1, letter b of the GNU GPL version 3
+(section 7(b) GPLv3, preservation of author attributions):
+
+  Anyone who conveys or publishes this program or a work based on it must refer to the original
+  project in a reasonable manner, at least by stating
+  "Uses CCFBToolsUDF by Markus Debus, CITRO Computer (https://github.com/citrocom/CCFBToolsUDF)"
+  in the documentation, in the info/about dialog or in an accompanying file, and must keep this
+  NOTICE file as well as the author attributions in the source files unchanged.
+
+Origin and acknowledgements:
+
+  - CCFBToolsUDF is the successor of my earlier UDF "_FB_Tools" (2012-2015,
+    https://www.autoitscript.com/forum/topic/138989-fb-tools-manage-your-fritzbox-from-autoit/).
+    The functions in the "Legacy" section of _FB_Tools.au3 are taken over unchanged from it.
+  - Login procedure according to "Technical Note - Session ID" by FRITZ! GmbH (formerly AVM).
+  - TR-064, AHA HTTP and Smart Home REST interfaces according to the documents at
+    https://fritz.com/schnittstellen (FRITZ! GmbH).
+  - Ideas for unofficial web interface calls from FritzBoxShell (jhubig) and fritzconnection (kbr).
+
+FRITZ!, FRITZ!Box and FRITZ!OS are trademarks of FRITZ! GmbH. This project is not affiliated
+with FRITZ! GmbH.

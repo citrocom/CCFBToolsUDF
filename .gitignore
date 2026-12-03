@@ -1,0 +1,7 @@
+# Echte Konfiguration enthält Kennwörter - nur die Beispieldatei gehört ins Repository
+CCFBTools.ini
+_FB_Tools.ini
+*.log
+*.exe
+*.export
+tests/__pycache__/
