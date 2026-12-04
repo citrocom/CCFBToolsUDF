@@ -153,7 +153,7 @@ Note: values returned by the old functions keep their previous (partly German) f
 
 ## Test and development status
 
-Tested under Wine against a FRITZ!Box simulator that emulates login (PBKDF2/MD5), TR-064 with content level authentication, AHA, `data.lua`, REST API, `firmwarecfg` and call monitor (89 UDF tests, 38 compatibility tests), plus the calculation examples from the AVM documents (PBKDF2, MD5 with umlaut, TR-064 digest). **Not yet tested against a real box** are in particular: HTTP digest mode (`TR064Auth = 1`), HTTPS/TLS, the unofficial web interface functions and the legacy functions of the compatibility layer.
+Tested under Wine against a FRITZ!Box simulator that emulates login (PBKDF2/MD5), TR-064 with content level authentication, AHA, `data.lua`, REST API, `firmwarecfg` and call monitor (90 UDF tests, 38 compatibility tests), plus the calculation examples from the AVM documents (PBKDF2, MD5 with umlaut, TR-064 digest). **Not yet tested against a real box** are in particular: HTTP digest mode (`TR064Auth = 1`), HTTPS/TLS, the unofficial web interface functions and the legacy functions of the compatibility layer.
 
 Note on the AVM documentation: the PBKDF2 response example in the *Dec 2020* edition of the Technical Note is wrong; the one in the 2021 edition (`5A1722$1798a167…`) is correct and is what the UDF is tested against.
 

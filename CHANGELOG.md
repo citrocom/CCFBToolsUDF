@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 – 2026-12-04
+
+### Fixed
+- `_CCFB_GetPhonePorts` and `_CCFB_HomeAuto_GetDevices` passed on no error if the box could not be queried (e.g. wrong password, box not reachable) and silently returned an empty list. Real errors now set `@error`/`@extended`; only the end of the list (TR-064 713/714) is not an error.
+- The expected end of these index enumerations is no longer written to the log as "Error" (only at debug level).
+
 ## 1.1.0 – 2026-12-03
 
 ### New

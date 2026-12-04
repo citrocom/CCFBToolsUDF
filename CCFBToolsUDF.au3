@@ -2,7 +2,7 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; ===============================================================================================================================
 ; Title .........: CCFBToolsUDF
-; Version .......: 1.1.0
+; Version .......: 1.1.1
 ; AutoIt Version : 3.3.16.1 (or newer)
 ; Language ......: English
 ; Description ...: Control a FRITZ!Box from AutoIt scripts.
@@ -25,7 +25,7 @@
 #include <FileConstants.au3>
 
 ; #CONSTANTS# ===================================================================================================================
-Global Const $CCFB_VERSION = "1.1.0"
+Global Const $CCFB_VERSION = "1.1.1"
 
 ; Error codes (@error) of the UDF
 Global Const $CCFB_ERR_OK = 0
@@ -84,6 +84,7 @@ Global $__g_iCCFB_LogLevel = $CCFB_LOG_INFO
 Global $__g_bCCFB_LogConsole = True
 Global $__g_sCCFB_LogFile = ""
 Global $__g_sCCFB_LogFunc = ""               ; own log function: Func MyLog($sText, $iLevel)
+Global $__g_bCCFB_ListScan = False          ; True while an index enumeration runs (see __CCFB_Err)
 Global $__g_sCCFB_LastError = ""
 Global $__g_sCCFB_LastResponse = ""          ; last raw response (text)
 Global $__g_sCCFB_LastHeaders = ""           ; last response headers
@@ -176,9 +177,19 @@ EndFunc   ;==>_CCFB_Log
 ; Sets the error text and returns the return value with @error/@extended
 Func __CCFB_Err($iError, $iExtended, $sText, $vReturn = 0)
 	$__g_sCCFB_LastError = $sText
-	_CCFB_Log("Error: " & $sText, $CCFB_LOG_ERROR)
+	; the expected end of an index enumeration (TR-064 713/714) is not an error -> only log at debug level
+	If $__g_bCCFB_ListScan And __CCFB_IsListEnd($iError, $iExtended) Then
+		_CCFB_Log("End of list: " & $sText, $CCFB_LOG_DEBUG)
+	Else
+		_CCFB_Log("Error: " & $sText, $CCFB_LOG_ERROR)
+	EndIf
 	Return SetError($iError, $iExtended, $vReturn)
 EndFunc   ;==>__CCFB_Err
+
+; True if @error/@extended mark the end of a TR-064 index enumeration (713 invalid array index, 714 no such entry)
+Func __CCFB_IsListEnd($iError, $iExtended)
+	Return $iError = $CCFB_ERR_TR064 And ($iExtended = 713 Or $iExtended = 714)
+EndFunc   ;==>__CCFB_IsListEnd
 
 ; COM error handling (registered locally per call, does not permanently replace a global handler of the main script)
 Func __CCFB_ComErrFunc($oError)
@@ -2253,14 +2264,20 @@ EndFunc   ;==>_CCFB_DialSetPhone
 Func _CCFB_GetPhonePorts()
 	Local $aCached = __CCFB_CacheGet("phoneports")
 	If Not @error Then Return $aCached
-	Local $aOut[0]
+	Local $aOut[0], $iErr, $iExt
+	$__g_bCCFB_ListScan = True
 	For $i = 1 To 50
 		Local $s = __CCFB_TR064_Get("X_VoIP1", "X_AVM-DE_GetPhonePort", "NewX_AVM-DE_PhoneName", __CCFB_Params("NewIndex", $i))
-		If @error Then ExitLoop
+		$iErr = @error
+		$iExt = @extended
+		If $iErr Then ExitLoop
 		If $s = "" Then ContinueLoop
 		ReDim $aOut[UBound($aOut) + 1]
 		$aOut[UBound($aOut) - 1] = $s
 	Next
+	$__g_bCCFB_ListScan = False
+	; real errors (connection, login, rights) are passed on, only the end of the list is not an error
+	If $iErr And Not __CCFB_IsListEnd($iErr, $iExt) Then Return SetError($iErr, $iExt, $aOut)
 	$__g_sCCFB_LastError = ""
 	If UBound($aOut) > 0 Then __CCFB_CacheSet("phoneports", $aOut)
 	Return $aOut
@@ -2671,14 +2688,21 @@ Func _CCFB_HomeAuto_GetDevices()
 	For $j = 0 To UBound($aF) - 1
 		$aOut[0][$j] = StringTrimLeft($aF[$j], 3)
 	Next
+	Local $iErr, $iExt
+	$__g_bCCFB_ListScan = True
 	For $i = 0 To 199
 		Local $aRes = _CCFB_TR064_Call("X_AVM-DE_Homeauto1", "GetGenericDeviceInfos", __CCFB_Params("NewIndex", $i))
-		If @error Then ExitLoop
+		$iErr = @error
+		$iExt = @extended
+		If $iErr Then ExitLoop
 		ReDim $aOut[UBound($aOut) + 1][UBound($aF)]
 		For $j = 0 To UBound($aF) - 1
 			$aOut[UBound($aOut) - 1][$j] = _CCFB_GetValue($aRes, $aF[$j])
 		Next
 	Next
+	$__g_bCCFB_ListScan = False
+	; real errors (connection, login, rights) are passed on, only the end of the list is not an error
+	If $iErr And Not __CCFB_IsListEnd($iErr, $iExt) Then Return SetError($iErr, $iExt, $aOut)
 	$__g_sCCFB_LastError = ""
 	Return $aOut
 EndFunc   ;==>_CCFB_HomeAuto_GetDevices

@@ -84,7 +84,7 @@ T("Phone numbers", UBound($aNum) = 3 And $aNum[1][0] = "0123456" And $aNum[2][1]
 Local $aPorts = _CCFB_GetPhonePorts()
 T("Phone ports", UBound($aPorts) = 3 And $aPorts[1] = "DECT: Mobilteil 1", _CCFB_ArrayToString($aPorts))
 T("Dial with phone", _CCFB_Dial("**9", "FON1: Telefon") = 1)
-T("Auflegen", _CCFB_DialHangup() = 1)
+T("Hang up", _CCFB_DialHangup() = 1)
 
 Local $aCalls = _CCFB_CallList_GetArray()
 T("Call list (UTF-8)", UBound($aCalls) = 3 And $aCalls[1][6] = "M" & ChrW(252) & "ller" And $aCalls[2][1] = "3", _CCFB_ArrayToString($aCalls))
@@ -207,6 +207,8 @@ _CCFB_Login()
 T("Wrong password -> login error", @error = $CCFB_ERR_LOGIN)
 _CCFB_GetDeviceInfo()
 T("Wrong password -> TR-064 login error", @error = $CCFB_ERR_LOGIN, @error & "/" & @extended)
+Local $aPP3 = _CCFB_GetPhonePorts()
+T("Wrong password -> phone list passes the error on", @error = $CCFB_ERR_LOGIN And UBound($aPP3) = 0, @error & "/" & @extended)
 _CCFB_Close($h3)
 
 ; Not reachable
