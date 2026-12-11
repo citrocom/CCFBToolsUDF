@@ -2,7 +2,7 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; ===============================================================================================================================
 ; Title .........: CCFBToolsUDF
-; Version .......: 1.1.1
+; Version .......: 1.2.0
 ; AutoIt Version : 3.3.16.1 (or newer)
 ; Language ......: English
 ; Description ...: Control a FRITZ!Box from AutoIt scripts.
@@ -25,7 +25,7 @@
 #include <FileConstants.au3>
 
 ; #CONSTANTS# ===================================================================================================================
-Global Const $CCFB_VERSION = "1.1.1"
+Global Const $CCFB_VERSION = "1.2.0"
 
 ; Error codes (@error) of the UDF
 Global Const $CCFB_ERR_OK = 0

@@ -53,7 +53,7 @@ T("UserList", UBound($aUsers) = 2 And $aUsers[1][0] = "fritz1234" And $aUsers[1]
 
 ; TR-064
 Local $aSvc = _CCFB_TR064_GetServices()
-T("TR-064 services (incl. nested deviceList)", UBound($aSvc) = 14, UBound($aSvc))
+T("TR-064 services (incl. nested deviceList)", UBound($aSvc) = 16, UBound($aSvc))
 Local $aDev = _CCFB_GetDeviceInfo()
 T("TR-064 DeviceInfo with content auth", _CCFB_GetValue($aDev, "NewModelName") = "FRITZ!Box 7590 AX", _CCFB_ArrayToString($aDev))
 T("TR-064 entities in response", _CCFB_GetValue($aDev, "Description") = "Test & <Box>", _CCFB_GetValue($aDev, "Description"))

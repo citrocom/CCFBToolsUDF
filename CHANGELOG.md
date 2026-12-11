@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 – 2026-12-11
+
+### New
+- Folder `examples/` with eleven ready-to-use scripts: guest WLAN timer, caller popup with call log, new device alert, internet block for device groups, find a lost DECT handset, config/phonebook backup for several boxes, HTML status report, voice message archive, Morse code lamp, "Kein Bier vor 4" (tribute to the `#96*6*` easter egg) and "coming home / leaving" scenes (see `examples/README.md`).
+- FRITZ!Box simulator (`tests/mockfritz.py`) extended: host filter, host lookup by MAC, firmware info, voice message list/download, phonebook, click-to-dial configuration, time information, further AHA commands, `/mock/state` and `/mock/boxtime` for checking the results.
+
+### Changed
+- Demo: removed `Res_Comments` from the version directives (Windows Explorer does not show comments of .exe files).
+
 ## 1.1.1 – 2026-12-04
 
 ### Fixed

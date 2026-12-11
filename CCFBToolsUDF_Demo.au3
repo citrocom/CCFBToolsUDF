@@ -1,9 +1,8 @@
 ﻿#Region ;**** Directives created by AutoIt3Wrapper_GUI ****
 #AutoIt3Wrapper_UseUpx=n
-#AutoIt3Wrapper_Res_Comments=https://github.com/citrocom/CCFBToolsUDF
 #AutoIt3Wrapper_Res_Description=CCFBTools Demo - Test and demo tool for the CCFBToolsUDF (FRITZ!Box control)
-#AutoIt3Wrapper_Res_Fileversion=1.1.0.0
-#AutoIt3Wrapper_Res_ProductVersion=1.1.0.0
+#AutoIt3Wrapper_Res_Fileversion=1.2.0.0
+#AutoIt3Wrapper_Res_ProductVersion=1.2.0.0
 #AutoIt3Wrapper_Res_ProductName=CCFBToolsUDF
 #AutoIt3Wrapper_Res_CompanyName=CITRO Computer
 #AutoIt3Wrapper_Res_LegalCopyright=(c) 2026 Markus Debus, CITRO Computer

@@ -20,6 +20,7 @@ Requirements: AutoIt 3.3.16.1 or newer, Windows 7 or newer (PBKDF2 via `bcrypt.d
 | `CCFBToolsUDF_Demo.au3` | test and demo GUI with function list, **TR-064 explorer** and raw requests to the web interface |
 | `_FB_Tools.au3`, `_FB_Tools_api.au3`, `_FB_Tools_log.au3` | compatibility layer for old scripts |
 | `CCFBTools.ini.example` | sample configuration |
+| `examples/` | eleven ready-to-use example scripts, from guest WLAN timer to "Kein Bier vor 4" (see `examples/README.md`) |
 | `tests/` | simulator and test scripts (see `tests/README.md`) |
 | `LICENSE`, `NOTICE` | GPL-3.0-or-later with attribution according to §7(b) |
 
